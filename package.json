@@ -1,0 +1,21 @@
+{
+  "name": "darslik-8-medical-management",
+  "version": "1.0.0",
+  "description": "AURA HEALTH OS — World-Class Medical Management & Clinical Web Platform",
+  "main": "serve.js",
+  "scripts": {
+    "start": "node serve.js",
+    "dev": "node serve.js"
+  },
+  "keywords": [
+    "medical",
+    "clinic-management",
+    "hospital",
+    "ehr",
+    "telehealth",
+    "doctor-booking",
+    "healthcare-ui"
+  ],
+  "author": "Antigravity & User",
+  "license": "MIT"
+}

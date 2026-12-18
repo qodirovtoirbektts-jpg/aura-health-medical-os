@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA HEALTH OS — Dunyo Darajasidagi Tibbiy Boshqaruv & Shifoxona Portali</title>
+  <meta name="description" content="Aura Health OS — zamonaviy klinika va tibbiyot markazlarini boshqarish, bemorlar elektron kartasi (EHR), shifokorlar qabuli, jonli EKG telemetriyasi va telemeditsina platformasi.">
+  <meta name="keywords" content="tibbiyot boshqaruvi, klinika sayti, shifokor qabuli, telemeditsina, ehr, hospital management, medical template">
+  
+  <!-- Favicon & Fonts -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Emergency & Clinical Operations Ticker -->
+  <aside class="emergency-ticker" id="emergencyTicker" aria-label="Jonli shifoxona holati">
+    <div class="ticker-container">
+      <div class="ticker-item urgent">
+        <span class="live-beacon"></span>
+        <strong id="tickerWaitLabel">Tez Tibbiy Yordam kutish vaqti:</strong>
+        <span class="ticker-val" id="erWaitTime">8 daqiqa</span>
+      </div>
+      <div class="ticker-divider"></div>
+      <div class="ticker-item">
+        <svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M13 21V3l6 4v14"/></svg>
+        <span id="tickerIcuLabel">Reanimatsiya (ICU) bo'sh o'rinlar:</span>
+        <span class="ticker-val badge-teal" id="icuBeds">6 ta mavjud</span>
+      </div>
+      <div class="ticker-divider"></div>
+      <div class="ticker-item">
+        <svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-1.1 0-2 .9-2 2v7c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        <span id="tickerAmbulanceLabel">Navbatchi reanimobillar:</span>
+        <span class="ticker-val" id="ambulanceActive">12 ta safda</span>
+      </div>
+      <div class="ticker-divider"></div>
+      <div class="ticker-item hotline">
+        <svg class="ticker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>24/7 Shoshilinch aloqa:</span>
+        <a href="tel:+998712000303" class="ticker-link">+998 (71) 200-03-03</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sticky Global Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <!-- Brand Logo -->
+      <a href="#hero" class="brand-logo" aria-label="Aura Health OS Bosh sahifa">
+        <div class="logo-symbol">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="url(#brandGrad)"/>
+            <path d="M16 6v20M6 16h20" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="3" fill="#38bdf8"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284c7"/>
+                <stop offset="1" stop-color="#0f766e"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-pulse"></span>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-name">AURA<span class="text-accent">HEALTH</span></span>
+          <span class="brand-tagline">Clinical Management OS v8.0</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-links" id="navLinks" aria-label="Asosiy navigatsiya">
+        <a href="#overview" class="nav-link active" data-tab-nav="overview">Boshqaruv Markazi</a>
+        <a href="#patients" class="nav-link" data-tab-nav="patients">Bemorlar (EHR)</a>
+        <a href="#triage" class="nav-link" data-tab-nav="triage">AI Diagnostika</a>
+        <a href="#doctors" class="nav-link" data-tab-nav="doctors">Shifokorlar</a>
+        <a href="#telehealth" class="nav-link" data-tab-nav="telehealth">Telemeditsina</a>
+        <a href="#diagnostics" class="nav-link" data-tab-nav="diagnostics">EKG & BMI Lab</a>
+      </nav>
+
+      <!-- Header Controls & CTAs -->
+      <div class="header-actions">
+        <!-- Language Switcher -->
+        <div class="lang-dropdown">
+          <button class="btn-icon lang-btn" id="langBtn" aria-label="Tilni tanlash" title="Tilni almashtirish">
+            <span class="lang-flag" id="currentFlag">🇺🇿</span>
+            <span class="lang-text" id="currentLangCode">UZ</span>
+            <svg class="chevron-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="dropdown-menu" id="langMenu">
+            <button class="dropdown-item active" data-lang="uz"><span class="flag">🇺🇿</span> O'zbekcha</button>
+            <button class="dropdown-item" data-lang="en"><span class="flag">🇬🇧</span> English</button>
+            <button class="dropdown-item" data-lang="ru"><span class="flag">🇷🇺</span> Русский</button>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle" id="themeToggle" aria-label="Rang mavzusini almashtirish" title="Tun / Kun rejimi">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <!-- New Patient Quick Button -->
+        <button class="btn btn-secondary btn-sm" id="btnOpenNewPatient" aria-label="Yangi bemor kiritish">
+          <svg viewBox="0 0 20 20" fill="currentColor" class="btn-svg"><path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"/></svg>
+          <span id="btnTextNewPatient">+ Bemor</span>
+        </button>
+
+        <!-- Book Appointment Primary CTA -->
+        <button class="btn btn-primary btn-sm glow-btn" id="btnOpenBookingModal" aria-label="Qabulga yozilish">
+          <svg viewBox="0 0 20 20" fill="currentColor" class="btn-svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>
+          <span id="btnTextBooking">Qabulga Yozilish</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menyu ochish">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- HERO SECTION: Pristine Mayo/Cleveland Clinic Grade Experience -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+      </div>
+
+      <div class="hero-grid">
+        <!-- Hero Text & Quick Action -->
+        <div class="hero-content">
+          <div class="hero-pill-badge">
+            <span class="badge-dot"></span>
+            <span class="badge-text" id="heroBadgeText">JCI & ISO 9001 Xalqaro Standartlariga Mos</span>
+            <span class="pill-sparkle">✨</span>
+          </div>
+
+          <h1 class="hero-title" id="heroTitle">
+            Dunyo Darajasidagi <span class="gradient-text">Tibbiyot & Aqlli</span> Klinika Boshqaruvi
+          </h1>
+
+          <p class="hero-subtitle" id="heroSubtitle">
+            Aura Health OS — shifokorlar, klinika ma'murlari va bemorlar uchun bitta yaxlit raqamli ekotizim. Sun'iy intellektli triage, real vaqtli EKG telemetriyasi va HD telemeditsina xizmati.
+          </p>
+
+          <!-- Real-Time Metrics Badges -->
+          <div class="hero-stats-row">
+            <div class="stat-bubble">
+              <div class="stat-number" id="statAccuracy">99.8%</div>
+              <div class="stat-label" id="statAccuracyLbl">Diagnostika aniqligi</div>
+            </div>
+            <div class="stat-bubble">
+              <div class="stat-number" id="statSurgeries">45,000+</div>
+              <div class="stat-label" id="statSurgeriesLbl">Muvaffaqiyatli qabullar</div>
+            </div>
+            <div class="stat-bubble">
+              <div class="stat-number" id="statDoctors">140+</div>
+              <div class="stat-label" id="statDoctorsLbl">Yetakchi mutaxassislar</div>
+            </div>
+          </div>
+
+          <!-- Hero Instant Booking Search Bar -->
+          <div class="hero-booking-bar" id="heroBookingBar">
+            <div class="booking-field">
+              <label for="quickDeptSelect" id="lblQuickDept">Bo'limni tanlang</label>
+              <div class="field-wrap">
+                <svg viewBox="0 0 20 20" fill="currentColor" class="field-icon"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+                <select id="quickDeptSelect">
+                  <option value="cardio">Kardiologiya & Qon-tomir</option>
+                  <option value="neuro">Nevrologiya & Neyroxirurgiya</option>
+                  <option value="pediatric">Pediatriya & Neonatologiya</option>
+                  <option value="ortho">Ortopediya & Travmatologiya</option>
+                  <option value="general">Umumiy Terapiya</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="booking-field">
+              <label for="quickVisitType" id="lblQuickType">Qabul turi</label>
+              <div class="field-wrap">
+                <svg viewBox="0 0 20 20" fill="currentColor" class="field-icon"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/></svg>
+                <select id="quickVisitType">
+                  <option value="clinic">Klinikada yuzma-yuz</option>
+                  <option value="telehealth">HD Video Telemeditsina</option>
+                  <option value="home">Uyga shifokor chaqirish</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="booking-field date-field">
+              <label for="quickDateInput" id="lblQuickDate">Qulay sana</label>
+              <div class="field-wrap">
+                <input type="date" id="quickDateInput">
+              </div>
+            </div>
+
+            <button class="btn btn-primary hero-find-btn" id="btnQuickSearch" aria-label="Shifokor topish">
+              <span id="btnTextFindDoctor">Shifokor Topish</span>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase with Realistic Medical Image & Interactive HUD -->
+        <div class="hero-showcase">
+          <div class="showcase-card-wrapper">
+            <div class="image-frame">
+              <img src="assets/images/hero-doctor.jpg" alt="Aura Health bosh shifokori bemorlar tahlili bilan" class="hero-main-img" id="heroMainImg" loading="eager">
+              <div class="image-gradient-overlay"></div>
+            </div>
+
+            <!-- Floating Glass Card 1: Live ECG & Vitals Monitor -->
+            <div class="floating-glass-card vitals-hud-card" id="hudVitalsCard">
+              <div class="card-header-mini">
+                <span class="live-indicator-pulse"></span>
+                <span class="hud-label">Jonli Telemetriya (Bemor #4910)</span>
+                <span class="badge-status-normal">Barqaror</span>
+              </div>
+              <div class="hud-vitals-grid">
+                <div class="vital-item">
+                  <span class="vital-title">Yurak Urib Turishi</span>
+                  <div class="vital-val-row">
+                    <span class="vital-num" id="hudHeartRate">74</span>
+                    <span class="vital-unit">BPM</span>
+                    <svg class="heart-pulse-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </div>
+                </div>
+                <div class="vital-item">
+                  <span class="vital-title">Qon Bosimi</span>
+                  <div class="vital-val-row">
+                    <span class="vital-num" id="hudBloodPress">120/78</span>
+                    <span class="vital-unit">mmHg</span>
+                  </div>
+                </div>
+                <div class="vital-item">
+                  <span class="vital-title">SpO2 Kislorod</span>
+                  <div class="vital-val-row">
+                    <span class="vital-num" id="hudOxygen">99%</span>
+                    <span class="vital-unit">Optimal</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Animated mini canvas ECG trace -->
+              <canvas id="miniEcgCanvas" width="280" height="40" class="mini-ecg-canvas"></canvas>
+            </div>
+
+            <!-- Floating Glass Card 2: Next Available Specialist Appointment -->
+            <div class="floating-glass-card next-slot-card" id="hudNextSlot">
+              <div class="doctor-micro-avatar">
+                <img src="assets/images/doctor-cardiologist.jpg" alt="Dr. David Chen">
+                <span class="online-dot"></span>
+              </div>
+              <div class="slot-details">
+                <strong class="slot-doctor-name">Dr. David Chen, MD</strong>
+                <span class="slot-spec">Yetakchi Kardiolog-Xirurg</span>
+                <span class="slot-time-badge">
+                  <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 3.5a.5.5 0 00-1 0V9a.5.5 0 00.252.434l3.5 2a.5.5 0 00.496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 108 0a8 8 0 000 16zm7-8A7 7 0 111 8a7 7 0 0114 0z"/></svg>
+                  Bugun, 15:30 da bo'sh
+                </span>
+              </div>
+              <button class="btn-micro-book" onclick="App.openBookingForDoctor(1)">Band qilish</button>
+            </div>
+
+            <!-- Floating Glass Card 3: Global Hospital Accreditation -->
+            <div class="floating-glass-card jci-badge-card">
+              <div class="shield-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <strong>JCI Gold Seal</strong>
+                <span>Xalqaro Sifat Akkreditatsiyasi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE CLINICAL OPERATIONS & CAPACITY KPI BAR -->
+    <section class="hospital-kpi-section" id="overview">
+      <div class="section-container">
+        <div class="kpi-header-row">
+          <div>
+            <div class="section-tag" id="tagHospitalOperations">Shifoxona Telemetriyasi</div>
+            <h2 class="section-title" id="titleHospitalOperations">Jonli Klinik Holat & Resurslar Nazorati</h2>
+          </div>
+          <div class="kpi-live-timestamp">
+            <span class="live-pulse-green"></span>
+            <span id="lblLiveSync">Hozirgi vaqtda yangilanmoqda:</span>
+            <span class="mono-timer" id="liveClockDisplay">17:40:12</span>
+          </div>
+        </div>
+
+        <div class="kpi-cards-grid">
+          <!-- Card 1: Active Inpatients -->
+          <div class="kpi-card">
+            <div class="kpi-icon-wrap kpi-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-title" id="kpiTitleInpatients">Statsionar Bemorlar</span>
+              <div class="kpi-val-row">
+                <span class="kpi-val" id="valInpatients">314</span>
+                <span class="kpi-subval text-muted">/ 380 o'rin</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-fill fill-blue" style="width: 82%;"></div>
+              </div>
+              <span class="kpi-footnote">82% bandlik (Normal rejim)</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Operating Rooms Status -->
+          <div class="kpi-card">
+            <div class="kpi-icon-wrap kpi-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-title" id="kpiTitleOr">Operatsion Bloklar (OR)</span>
+              <div class="kpi-val-row">
+                <span class="kpi-val" id="valOrActive">7</span>
+                <span class="kpi-subval text-muted">/ 8 blok amaliyotda</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-fill fill-teal" style="width: 87%;"></div>
+              </div>
+              <span class="kpi-footnote text-teal">1 ta shoshilinch zaxirada</span>
+            </div>
+          </div>
+
+          <!-- Card 3: ICU Bed Capacity -->
+          <div class="kpi-card">
+            <div class="kpi-icon-wrap kpi-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-title" id="kpiTitleIcu">Reanimatsiya (ICU) Zaxirasi</span>
+              <div class="kpi-val-row">
+                <span class="kpi-val text-amber" id="valIcuFree">6</span>
+                <span class="kpi-subval text-muted">/ 24 o'rin bo'sh</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-fill fill-amber" style="width: 75%;"></div>
+              </div>
+              <span class="kpi-footnote text-amber">Triage darajasi: Nazoratda</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Daily Clinical Throughput -->
+          <div class="kpi-card">
+            <div class="kpi-icon-wrap kpi-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-title" id="kpiTitleVisits">Bugungi Qabullar</span>
+              <div class="kpi-val-row">
+                <span class="kpi-val" id="valTodayVisits">186</span>
+                <span class="kpi-subval text-emerald">+24 tugallandi</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-fill fill-purple" style="width: 65%;"></div>
+              </div>
+              <span class="kpi-footnote text-purple">99.4% ijobiy bemor fikrlari</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PATIENT EHR & CLINICAL OPERATIONS MANAGEMENT -->
+    <section class="portal-section" id="patients">
+      <div class="section-container">
+        <div class="section-header-block">
+          <div class="section-tag" id="tagEhr">Elektron Sog'liqni Saqlash Kartasi (EHR)</div>
+          <h2 class="section-title" id="titleEhr">Klinik Boshqaruv & Bemorlar Monitoringi</h2>
+          <p class="section-desc" id="descEhr">
+            Shifoxonadagi bemorlar monitoringi, triage darajalari, elektron retseptlar va tahlil natijalarini real vaqt rejimida boshqaring.
+          </p>
+        </div>
+
+        <!-- Filter & Search Controls Bar -->
+        <div class="ehr-controls-panel">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 20 20" fill="currentColor" class="search-icon"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+            <input type="text" id="patientSearchInput" placeholder="Bemor ismi, ID yoki tashxis bo'yicha qidirish..." aria-label="Bemorlarni qidirish">
+          </div>
+
+          <!-- Triage Status Filter Pills -->
+          <div class="filter-pills" id="triageFilterGroup">
+            <button class="pill-btn active" data-filter="all">Barchasi (<span id="countAll">6</span>)</button>
+            <button class="pill-btn pill-danger" data-filter="critical">Kritik / Reanimatsiya (<span id="countCritical">1</span>)</button>
+            <button class="pill-btn pill-warning" data-filter="urgent">Shoshilinch (<span id="countUrgent">2</span>)</button>
+            <button class="pill-btn pill-success" data-filter="stable">Barqaror (<span id="countStable">3</span>)</button>
+          </div>
+
+          <!-- Add Patient Button -->
+          <button class="btn btn-primary" onclick="App.openNewPatientModal()">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+            <span>Yangi Bemor</span>
+          </button>
+        </div>
+
+        <!-- Patient EHR Table -->
+        <div class="table-responsive-wrapper">
+          <table class="ehr-table" id="patientsTable">
+            <thead>
+              <tr>
+                <th>Bemor / ID</th>
+                <th>Yoshi & Jinsi</th>
+                <th>Bo'lim & Palata</th>
+                <th>Triage Darajasi</th>
+                <th>Vital Ko'rsatkichlar</th>
+                <th>Mas'ul Shifokor</th>
+                <th>Status</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTableBody">
+              <!-- Rendered Dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SMART AI SYMPTOM CHECKER & ALGORITHMIC TRIAGE -->
+    <section class="triage-section" id="triage">
+      <div class="section-container">
+        <div class="section-header-block text-center">
+          <div class="section-tag" id="tagTriage">Sun'iy Intellekt Algoritmi</div>
+          <h2 class="section-title" id="titleTriage">Aqlli Simptom Triage & Tezkor Yo'naltirish</h2>
+          <p class="section-desc max-w-700" id="descTriage">
+            O'zingizdagi yoki bemordagi birlamchi belgilarni tanlang. Tizim zudlik darajasini va mos ixtisoslashgan bo'limni bir lahzada aniqlab beradi.
+          </p>
+        </div>
+
+        <div class="triage-interactive-grid">
+          <!-- Left: Symptom Selector Cards -->
+          <div class="symptom-picker-panel">
+            <h3 class="panel-subtitle" id="lblChooseSymptoms">Asosiy belgilarni belgilang:</h3>
+            <div class="symptom-chips-grid" id="symptomChipsContainer">
+              <!-- Symptom tags generated in JS or static -->
+              <button class="symptom-chip" data-symptom="chest-pain" data-dept="cardio" data-urgency="critical">
+                <span class="chip-icon">🫀</span> Ko'krak qafasidagi qisish & bosim
+              </button>
+              <button class="symptom-chip" data-symptom="severe-headache" data-dept="neuro" data-urgency="urgent">
+                <span class="chip-icon">🧠</span> Kuchli bosh og'rig'i & ko'rish xiralashuvi
+              </button>
+              <button class="symptom-chip" data-symptom="shortness-breath" data-dept="cardio" data-urgency="urgent">
+                <span class="chip-icon">🫁</span> Nafas yetishmovchiligi & holsizlik
+              </button>
+              <button class="symptom-chip" data-symptom="joint-trauma" data-dept="ortho" data-urgency="moderate">
+                <span class="chip-icon">🦴</span> Bo'g'im travmasi yoki sinish xavfi
+              </button>
+              <button class="symptom-chip" data-symptom="child-fever" data-dept="pediatric" data-urgency="urgent">
+                <span class="chip-icon">👶</span> Bolada yuqori tana harorati (38.8°C+)
+              </button>
+              <button class="symptom-chip" data-symptom="arrhythmia" data-dept="cardio" data-urgency="moderate">
+                <span class="chip-icon">💓</span> Yurak notekis urishi (Aritmiya)
+              </button>
+              <button class="symptom-chip" data-symptom="dizziness" data-dept="neuro" data-urgency="moderate">
+                <span class="chip-icon">💫</span> Bosh aylanishi va muvozanat yo'qolishi
+              </button>
+              <button class="symptom-chip" data-symptom="chronic-fatigue" data-dept="general" data-urgency="routine">
+                <span class="chip-icon">🔋</span> Doimiy holsizlik va surunkali charchoq
+              </button>
+            </div>
+
+            <div class="custom-symptom-input-row">
+              <input type="text" id="customSymptomText" placeholder="Boshqa o'ziga xos shikoyatni yozing...">
+              <button class="btn btn-secondary btn-sm" id="btnAddCustomSymptom">Qo'shish</button>
+            </div>
+          </div>
+
+          <!-- Right: Algorithmic Triage Diagnostic Output -->
+          <div class="triage-result-card" id="triageResultBox">
+            <div class="result-card-inner">
+              <div class="triage-urgency-badge urgency-normal" id="triageUrgencyBadge">
+                <span class="indicator-pulse"></span>
+                <span id="triageUrgencyText">Birlamchi Tahlil Kutilmoqda</span>
+              </div>
+
+              <h4 class="triage-diagnosis-title" id="triageDiagnosisTitle">Belgilarni tanlang</h4>
+              <p class="triage-recommendation" id="triageRecommendation">
+                Yuqoridagi belgilardan bir yoki bir nechtasini tanlang. Bizning klinik AI routing algoritmi darhol mas'ul bo'lim va shifokorni tavsiya qiladi.
+              </p>
+
+              <div class="triage-meta-box">
+                <div class="meta-row">
+                  <span class="meta-lbl">Tavsiya etilgan bo'lim:</span>
+                  <strong class="meta-val" id="triageDeptTarget">—</strong>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-lbl">Kutish / Qabul vaqti:</span>
+                  <strong class="meta-val" id="triageActionTime">—</strong>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-lbl">Tavsiya etilgan mutaxassis:</span>
+                  <strong class="meta-val" id="triageDoctorTarget">—</strong>
+                </div>
+              </div>
+
+              <button class="btn btn-primary w-full" id="btnTriageBook" disabled onclick="App.bookFromTriage()">
+                <span>Tavsiya Etilgan Shifokorga Yozilish</span>
+                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DOCTOR & SPECIALIST DIRECTORY -->
+    <section class="doctors-section" id="doctors">
+      <div class="section-container">
+        <div class="section-header-block">
+          <div class="section-tag" id="tagDoctors">Klinika Mutaxassislari</div>
+          <h2 class="section-title" id="titleDoctors">Dunyo Tajribasiga Ega Shifokorlar</h2>
+          <p class="section-desc" id="descDoctors">
+            Kardiologiya, neyroxirurgiya, pediatriya va travmatologiya sohasidagi yuqori toifali shifokorlar ko'rigiga onlayn yoziling.
+          </p>
+        </div>
+
+        <!-- Specialty Filter Buttons -->
+        <div class="dept-filter-bar" id="deptFilterGroup">
+          <button class="dept-btn active" data-dept="all">Barcha Shifokorlar</button>
+          <button class="dept-btn" data-dept="cardio">Kardiologiya</button>
+          <button class="dept-btn" data-dept="neuro">Neyroxirurgiya</button>
+          <button class="dept-btn" data-dept="pediatric">Pediatriya</button>
+          <button class="dept-btn" data-dept="ortho">Ortopediya</button>
+        </div>
+
+        <!-- Doctors Grid -->
+        <div class="doctors-cards-grid" id="doctorsGrid">
+          <!-- Generated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: TELEMEDICINE & HD VIRTUAL CLINIC SUITE -->
+    <section class="telehealth-section" id="telehealth">
+      <div class="section-container">
+        <div class="telehealth-dual-grid">
+          <div class="telehealth-visual">
+            <div class="telehealth-monitor-frame">
+              <img src="assets/images/telehealth-screen.jpg" alt="Telemeditsina onlayn konsultatsiya ekrani" class="telehealth-img">
+              <div class="live-stream-badge">
+                <span class="live-dot-red"></span>
+                <span>HD 4K Shifrlangan Aloqa</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telehealth-content">
+            <div class="section-tag" id="tagTelehealth">Masofaviy Tibbiyot</div>
+            <h2 class="section-title" id="titleTelehealth">Xavfsiz Onlayn Shifokor Konsultatsiyasi</h2>
+            <p class="section-desc" id="descTelehealth">
+              Uydan chiqmasdan malakali professor shifokor bilan yuzma-yuz video aloqa orqali maslahat oling. Real vaqtli biometriya tahlili, elektron retsept va tahlillar muhokamasi.
+            </p>
+
+            <ul class="telehealth-features-list">
+              <li>
+                <div class="feat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                  <strong>End-to-End Shifrlangan HIPAA Standarti</strong>
+                  <p>Barcha video va tibbiy ma'lumotlar to'liq maxfiy saqlanadi.</p>
+                </div>
+              </li>
+              <li>
+                <div class="feat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <div>
+                  <strong>Avtomatik Elektron Retsept (E-Rx)</strong>
+                  <p>Sessiya yakunlanishi bilan QR kodli rasmiy retsept profilingizga yuklanadi.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="telehealth-actions">
+              <button class="btn btn-primary glow-btn" onclick="App.startTelehealthDemo()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                <span>Jonli Video Qabulni Boshlash (Demo)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: DIAGNOSTICS & TELEMETRY LAB (LIVE ECG & BMI RISK CALCULATOR) -->
+    <section class="diagnostics-section" id="diagnostics">
+      <div class="section-container">
+        <div class="section-header-block text-center">
+          <div class="section-tag" id="tagLab">Diagnostik Laboratoriya</div>
+          <h2 class="section-title" id="titleLab">Interaktiv EKG Monitor & Salomatlik Kalkulyatori</h2>
+          <p class="section-desc max-w-700" id="descLab">
+            Tibbiy asbob-uskunalar telemetriyasini simulyatsiya qiling va shaxsiy tana massasi (BMI) ko'rsatkichingizni xalqaro WHO me'yorlari asosida tekshiring.
+          </p>
+        </div>
+
+        <div class="diagnostics-grid">
+          <!-- Diagnostics Tool 1: Live Interactive ECG Simulator -->
+          <div class="diag-card ecg-sim-card">
+            <div class="diag-card-header">
+              <div class="ecg-title-row">
+                <div class="pulse-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div>
+                  <h3 class="diag-card-title">Elektrokardiogramma (EKG Telemetriya)</h3>
+                  <span class="diag-card-subtitle">Real vaqtli kardio-signal tahlili</span>
+                </div>
+              </div>
+              <div class="ecg-mode-selectors">
+                <button class="ecg-btn active" data-ecg-rate="72" data-ecg-mode="normal">Sinus Ritmi (72 BPM)</button>
+                <button class="ecg-btn" data-ecg-rate="115" data-ecg-mode="tachy">Taxikardiya (115 BPM)</button>
+                <button class="ecg-btn" data-ecg-rate="52" data-ecg-mode="brady">Sportchi Bradikardiya (52 BPM)</button>
+              </div>
+            </div>
+
+            <!-- Main Canvas ECG Display -->
+            <div class="ecg-canvas-viewport">
+              <canvas id="mainEcgCanvas" width="700" height="180"></canvas>
+              <div class="ecg-grid-overlay"></div>
+              <div class="ecg-hud-overlay">
+                <div class="ecg-hud-bpm">
+                  <span class="bpm-num" id="ecgDisplayBpm">72</span>
+                  <span class="bpm-unit">BPM</span>
+                </div>
+                <div class="ecg-hud-info">
+                  <span>Filtr: 0.05 - 150 Hz</span>
+                  <span>Tezlik: 25 mm/s</span>
+                  <span>Lead II: 10 mm/mV</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ecg-card-footer">
+              <div class="ecg-status-indicator">
+                <span class="dot-green"></span>
+                <span id="ecgStatusText">Qurilma ulangan: Sinus ritmi me'yorda</span>
+              </div>
+              <div class="ecg-sound-toggle">
+                <label class="switch-wrap">
+                  <input type="checkbox" id="ecgAudioToggle">
+                  <span class="slider"></span>
+                </label>
+                <span class="switch-lbl">Puls tovushi (Audio)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diagnostics Tool 2: WHO BMI & Health Risk Lab -->
+          <div class="diag-card bmi-lab-card">
+            <div class="diag-card-header">
+              <div class="pulse-icon-box bmi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div>
+                <h3 class="diag-card-title">Tana Massasi & Salomatlik Indeksi (BMI)</h3>
+                <span class="diag-card-subtitle">JSST (WHO) rasmiy tibbiy me'yorlari</span>
+              </div>
+            </div>
+
+            <div class="bmi-calc-body">
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="heightRange">Bo'y (sm):</label>
+                  <span class="slider-value-display"><strong id="heightValDisplay">175</strong> sm</span>
+                </div>
+                <input type="range" id="heightRange" min="120" max="220" value="175" class="custom-range">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <label for="weightRange">Vazn (kg):</label>
+                  <span class="slider-value-display"><strong id="weightValDisplay">70</strong> kg</span>
+                </div>
+                <input type="range" id="weightRange" min="35" max="160" value="70" class="custom-range">
+              </div>
+
+              <!-- BMI Result Gauge -->
+              <div class="bmi-result-panel">
+                <div class="bmi-score-box">
+                  <span class="score-lbl">Sizning BMI ko'rsatkichingiz:</span>
+                  <div class="score-large" id="bmiScoreDisplay">22.9</div>
+                  <div class="score-status-pill pill-success" id="bmiStatusPill">Normal Sog'lom Vazn</div>
+                </div>
+
+                <!-- Visual BMI Barometer -->
+                <div class="bmi-spectrum-bar">
+                  <div class="spectrum-seg seg-under" title="Kam vazn (<18.5)"></div>
+                  <div class="spectrum-seg seg-normal" title="Normal (18.5 - 24.9)"></div>
+                  <div class="spectrum-seg seg-over" title="Ortiqcha vazn (25 - 29.9)"></div>
+                  <div class="spectrum-seg seg-obese" title="Semizlik (30+)"></div>
+                  <div class="bmi-needle" id="bmiNeedleIndicator" style="left: 45%;"></div>
+                </div>
+
+                <p class="bmi-clinical-advice" id="bmiAdviceText">
+                  Sizning ko'rsatkichingiz me'yorda. Yurak-qon tomir tizimi xavfi past darajada. Sog'lom turmush tarzini davom ettiring.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: HYBRID SURGERY SUITE & CLINICAL TECHNOLOGY -->
+    <section class="hybrid-suite-section">
+      <div class="section-container">
+        <div class="suite-banner-grid">
+          <div class="suite-image-side">
+            <img src="assets/images/smart-surgery.jpg" alt="Aura Smart Gibrid Operatsiya zali" class="suite-img">
+            <div class="suite-floating-stat">
+              <span class="stat-highlight">0.02%</span>
+              <span>Minimal invaziv asorat xavfi</span>
+            </div>
+          </div>
+
+          <div class="suite-text-side">
+            <div class="section-tag">Raqamli Xirurgiya</div>
+            <h2 class="section-title">Robotlashtirilgan Gibrid Operatsion Markaz</h2>
+            <p class="section-desc">
+              Klinikamiz 4K 3D neyronavigatsiya, Da Vinci robotik xirurgiya va real vaqtli angio-tomografiya majmualari bilan jihozlangan bo'lib, eng murakkab amaliyotlarni yuqori aniqlikda bajarish imkonini beradi.
+            </p>
+
+            <div class="suite-bullets">
+              <div class="bullet-item">
+                <div class="bullet-check">✓</div>
+                <div>
+                  <strong>Ultra-past nurlanishli angiografiya</strong>
+                  <span>Operatsiya paytida tomirlar 3D tuzilishini ko'rish</span>
+                </div>
+              </div>
+              <div class="bullet-item">
+                <div class="bullet-check">✓</div>
+                <div>
+                  <strong>Mikro-tikuv robotik tizimi</strong>
+                  <span>Katta kesimlarsiz, 24 soatda tez tiklanish</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="App.openBookingModal()">
+              <span>Xirurgiya Bo'limiga Konsultatsiya</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: APPOINTMENT BOOKING WIZARD & PASS GENERATOR -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalBookingTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 20 20" fill="currentColor" class="modal-icon"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>
+          <h3 id="modalBookingTitle">Shifokor Qabuliga Yozilish</h3>
+        </div>
+        <button class="modal-close-btn" onclick="App.closeBookingModal()" aria-label="Yopish">&times;</button>
+      </div>
+
+      <div class="modal-body" id="bookingModalBody">
+        <!-- Step Indicator -->
+        <div class="booking-steps-bar">
+          <div class="step-item active" id="stepIndicator1">
+            <span class="step-num">1</span>
+            <span class="step-text">Shifokor & Xizmat</span>
+          </div>
+          <div class="step-item" id="stepIndicator2">
+            <span class="step-num">2</span>
+            <span class="step-text">Sana & Vaqt</span>
+          </div>
+          <div class="step-item" id="stepIndicator3">
+            <span class="step-num">3</span>
+            <span class="step-text">Bemor Ma'lumoti</span>
+          </div>
+        </div>
+
+        <form id="bookingWizardForm" onsubmit="App.handleBookingSubmit(event)">
+          <!-- Step 1 Content -->
+          <div class="step-panel" id="stepPanel1">
+            <div class="form-group">
+              <label for="bookingDeptSelect">Bo'limni tanlang *</label>
+              <select id="bookingDeptSelect" required onchange="App.onBookingDeptChange(this.value)">
+                <option value="cardio">Kardiologiya & Kardioxirurgiya</option>
+                <option value="neuro">Nevrologiya & Neyroxirurgiya</option>
+                <option value="pediatric">Pediatriya & Bolalar salomatligi</option>
+                <option value="ortho">Ortopediya & Travmatologiya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingDoctorSelect">Mas'ul shifokor *</label>
+              <select id="bookingDoctorSelect" required>
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Qabul formati *</label>
+              <div class="radio-card-grid">
+                <label class="radio-card">
+                  <input type="radio" name="visitFormat" value="clinic" checked>
+                  <div class="card-radio-body">
+                    <strong>🏥 Klinika Qabuli</strong>
+                    <span>Shifoxona markazida ko'rik</span>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="visitFormat" value="telehealth">
+                  <div class="card-radio-body">
+                    <strong>💻 Telemeditsina</strong>
+                    <span>HD video aloqa orqali</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="step-actions right">
+              <button type="button" class="btn btn-primary" onclick="App.goToBookingStep(2)">Keyingi: Vaqt tanlash &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 2 Content -->
+          <div class="step-panel hidden" id="stepPanel2">
+            <div class="form-group">
+              <label for="bookingDatePicker">Qabul sanasini tanlang *</label>
+              <input type="date" id="bookingDatePicker" required onchange="App.updateTimeSlots()">
+            </div>
+
+            <div class="form-group">
+              <label>Mavjud bo'sh vaqt oralig'i *</label>
+              <div class="time-slots-grid" id="timeSlotsGrid">
+                <!-- Dynamically populated pills -->
+              </div>
+              <input type="hidden" id="selectedTimeSlot" required>
+            </div>
+
+            <div class="step-actions between">
+              <button type="button" class="btn btn-secondary" onclick="App.goToBookingStep(1)">&larr; Orqaga</button>
+              <button type="button" class="btn btn-primary" onclick="App.goToBookingStep(3)">Keyingi: Bemor ma'lumotlari &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 3 Content -->
+          <div class="step-panel hidden" id="stepPanel3">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="patientFullName">Ism va Familiya *</label>
+                <input type="text" id="patientFullName" placeholder="Masalan: Sardor Rustamov" required>
+              </div>
+              <div class="form-group">
+                <label for="patientPhone">Telefon raqam *</label>
+                <input type="tel" id="patientPhone" placeholder="+998 90 123-45-67" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="patientBirthYear">Tug'ilgan yili *</label>
+                <input type="number" id="patientBirthYear" placeholder="1990" min="1930" max="2026" required>
+              </div>
+              <div class="form-group">
+                <label for="patientGender">Jinsi *</label>
+                <select id="patientGender">
+                  <option value="Erkak">Erkak</option>
+                  <option value="Ayol">Ayol</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="patientNotes">Birlamchi shikoyat yoki alomatlar</label>
+              <textarea id="patientNotes" rows="2" placeholder="Qisqacha bezovta qilayotgan narsalar..."></textarea>
+            </div>
+
+            <div class="step-actions between">
+              <button type="button" class="btn btn-secondary" onclick="App.goToBookingStep(2)">&larr; Orqaga</button>
+              <button type="submit" class="btn btn-primary glow-btn" id="btnSubmitBooking">Tasdiqlash & Chipta Olish</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Step 4 / Confirmation Ticket View -->
+        <div class="confirmation-ticket-view hidden" id="bookingTicketView">
+          <div class="ticket-header-badge">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            <span>Qabul Muvaffaqiyatli Rasmiylashtirildi!</span>
+          </div>
+
+          <div class="clinic-ticket" id="printTicketCard">
+            <div class="ticket-top">
+              <div>
+                <span class="ticket-brand">AURA HEALTH OS</span>
+                <span class="ticket-type-tag" id="ticketTypeTag">🏥 Klinika Qabuli</span>
+              </div>
+              <div class="ticket-id" id="ticketCodeDisplay">MED-2026-8819</div>
+            </div>
+
+            <div class="ticket-body">
+              <div class="ticket-detail">
+                <span class="td-lbl">Bemor:</span>
+                <strong class="td-val" id="ticketPatientName">Sardor Rustamov</strong>
+              </div>
+              <div class="ticket-detail">
+                <span class="td-lbl">Mutaxassis:</span>
+                <strong class="td-val" id="ticketDoctorName">Dr. David Chen, MD</strong>
+              </div>
+              <div class="ticket-detail">
+                <span class="td-lbl">Bo'lim:</span>
+                <span class="td-val" id="ticketDept">Kardiologiya</span>
+              </div>
+              <div class="ticket-detail">
+                <span class="td-lbl">Sana va Vaqt:</span>
+                <strong class="td-val text-teal" id="ticketDateTime">Bugun, 15:30</strong>
+              </div>
+              <div class="ticket-detail">
+                <span class="td-lbl">Palata / Kabinet:</span>
+                <span class="td-val" id="ticketRoom">304-B xona (3-qavat)</span>
+              </div>
+            </div>
+
+            <div class="ticket-barcode-row">
+              <div class="simulated-qr">
+                <div class="qr-pattern"></div>
+                <span>QR PASS</span>
+              </div>
+              <div class="ticket-instructions">
+                <span>Iltimos, belgilangan vaqtdan 10 daqiqa oldin qabulga yetib keling yoki telemeditsina havolasiga ulaning.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-actions">
+            <button class="btn btn-secondary" onclick="window.print()">🖨️ Chop etish (Print)</button>
+            <button class="btn btn-primary" onclick="App.closeBookingModal()">Tayyor</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD NEW INPATIENT (EHR RECORD) -->
+  <div class="modal-backdrop" id="newPatientModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 20 20" fill="currentColor" class="modal-icon"><path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"/></svg>
+          <h3>Yangi Bemor Ro'yxatga Olish (EHR)</h3>
+        </div>
+        <button class="modal-close-btn" onclick="App.closeNewPatientModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="newPatientForm" onsubmit="App.handleNewPatientSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="npFullName">F.I.SH (To'liq ism) *</label>
+              <input type="text" id="npFullName" placeholder="Akmal Saidov" required>
+            </div>
+            <div class="form-group">
+              <label for="npAge">Yoshi *</label>
+              <input type="number" id="npAge" placeholder="42" min="1" max="110" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="npGender">Jinsi *</label>
+              <select id="npGender">
+                <option value="Erkak">Erkak</option>
+                <option value="Ayol">Ayol</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="npDept">Klinik Bo'lim *</label>
+              <select id="npDept">
+                <option value="Kardiologiya">Kardiologiya</option>
+                <option value="Neyroxirurgiya">Neyroxirurgiya</option>
+                <option value="Pediatriya">Pediatriya</option>
+                <option value="Ortopediya">Ortopediya</option>
+                <option value="Reanimatsiya (ICU)">Reanimatsiya (ICU)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="npTriage">Triage Shoshilinch Darajasi *</label>
+              <select id="npTriage">
+                <option value="stable">🟢 Barqaror (Yashil)</option>
+                <option value="urgent">🟡 Shoshilinch (Sariq)</option>
+                <option value="critical">🔴 Kritik / Zudlik (Qizil)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="npDoctor">Mas'ul Shifokor *</label>
+              <select id="npDoctor">
+                <option value="Dr. David Chen">Dr. David Chen (Kardiolog)</option>
+                <option value="Dr. Elena Rostova">Dr. Elena Rostova (Neyroxirurg)</option>
+                <option value="Dr. Sarah Jenkins">Dr. Sarah Jenkins (Pediatr)</option>
+                <option value="Dr. Aziz Rahimov">Dr. Aziz Rahimov (Ortoped)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="npBp">Qon bosimi (mmHg)</label>
+              <input type="text" id="npBp" placeholder="125/80" value="120/80">
+            </div>
+            <div class="form-group">
+              <label for="npHr">Yurak urishi (BPM)</label>
+              <input type="number" id="npHr" placeholder="75" value="75">
+            </div>
+          </div>
+
+          <div class="modal-footer right">
+            <button type="button" class="btn btn-secondary" onclick="App.closeNewPatientModal()">Bekor qilish</button>
+            <button type="submit" class="btn btn-primary">EHR Bazasiga Kiritish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: TELEMEDICINE HD VIRTUAL CALL SIMULATION -->
+  <div class="modal-backdrop" id="telehealthModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-large">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="live-dot-red"></span>
+          <h3>Jonli Telemeditsina Sessiyasi (#TLH-4902)</h3>
+        </div>
+        <button class="modal-close-btn" onclick="App.closeTelehealthModal()">&times;</button>
+      </div>
+
+      <div class="modal-body p-0">
+        <div class="telehealth-call-room">
+          <!-- Main Doctor Video Feed -->
+          <div class="video-main-screen">
+            <img src="assets/images/doctor-neurologist.jpg" alt="Doktor Elena Rostova video aloqada" class="doctor-feed-img">
+            <div class="call-overlay-badge top-left">
+              <strong>Dr. Elena Rostova, MD</strong>
+              <span>Neyrologiya bo'yicha konsultatsiya</span>
+            </div>
+            <div class="call-overlay-badge top-right">
+              <span class="mono-timer" id="callDurationTimer">00:02:45</span>
+            </div>
+
+            <!-- Patient Picture-in-Picture -->
+            <div class="pip-patient-video">
+              <div class="pip-badge">Siz (Bemor)</div>
+              <div class="pip-avatar">👤</div>
+            </div>
+
+            <!-- Call In-Video Controls -->
+            <div class="call-controls-bar">
+              <button class="call-btn btn-mic" id="btnToggleMic" onclick="App.toggleCallMic()" title="Mikrofon">
+                🎤
+              </button>
+              <button class="call-btn btn-cam" id="btnToggleCam" onclick="App.toggleCallCam()" title="Kamera">
+                📹
+              </button>
+              <button class="call-btn btn-screen" onclick="App.notify('Ekran ulashish faollashtirildi')" title="Ekran ulashish">
+                🖥️
+              </button>
+              <button class="call-btn btn-hangup" onclick="App.closeTelehealthModal()" title="Qo'ng'iroqni yakunlash">
+                📞 Yakunlash
+              </button>
+            </div>
+          </div>
+
+          <!-- Side Chat & Real-Time E-Prescription Notes -->
+          <div class="call-sidebar">
+            <div class="sidebar-tab-header">
+              <span class="tab-title">Shifokor Ko'rsatmalari & E-Rx</span>
+            </div>
+
+            <div class="call-chat-history" id="callChatHistory">
+              <div class="chat-bubble doc-msg">
+                <strong>Dr. Rostova:</strong> Assalomu alaykum! EKG va magnit rezonans tahlillaringizni ko'rib chiqdim. Qon bosimingiz oxirgi 3 kunda barqaror.
+              </div>
+              <div class="chat-bubble doc-msg">
+                <strong>Dr. Rostova:</strong> Magniy B6 va kuniga 2 litr toza suv ichishni davom ettiring.
+              </div>
+            </div>
+
+            <div class="sidebar-erx-box">
+              <div class="erx-header">
+                <span>Raqamli Retsept (E-Rx)</span>
+                <span class="badge-status-normal">Faol</span>
+              </div>
+              <ul class="erx-items-list">
+                <li>💊 Magne B6 Forte — 1 tab x 2 mahal</li>
+                <li>💊 Cardiovit 5mg — Ertalab 1 tab</li>
+              </ul>
+              <button class="btn btn-secondary btn-sm w-full" onclick="App.downloadRxPdf()">📥 Retseptni yuklab olish (PDF)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: PATIENT EHR MEDICAL CARD DETAIL -->
+  <div class="modal-backdrop" id="patientDetailModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <svg viewBox="0 0 20 20" fill="currentColor" class="modal-icon"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+          <h3 id="patientDetailTitle">Bemorning Elektron Tibbiy Kartasi</h3>
+        </div>
+        <button class="modal-close-btn" onclick="App.closePatientDetailModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" id="patientDetailBody">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="modal-footer between">
+        <button class="btn btn-secondary" onclick="App.closePatientDetailModal()">Yopish</button>
+        <button class="btn btn-primary" onclick="window.print()">Chop etish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-brand">
+            <span class="brand-name">AURA<span class="text-accent">HEALTH</span></span>
+            <span class="footer-version">v8.0 Global Enterprise</span>
+          </div>
+          <p class="footer-desc">
+            Dunyoning yetakchi shifoxonalari (Mayo Clinic, Cleveland Clinic, Charité) tajribasi asosida yaratilgan kompleks tibbiy boshqaruv va diagnostika platformasi.
+          </p>
+          <div class="accreditation-badges">
+            <span class="acc-badge">JCI Accredited</span>
+            <span class="acc-badge">HIPAA Compliant</span>
+            <span class="acc-badge">ISO 27001 Security</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Tezkor Havolalar</h4>
+          <ul class="footer-links">
+            <li><a href="#overview">Klinika Holati & KPI</a></li>
+            <li><a href="#patients">Bemorlar (EHR)</a></li>
+            <li><a href="#triage">AI Simptom Triage</a></li>
+            <li><a href="#doctors">Mutaxassis Shifokorlar</a></li>
+            <li><a href="#diagnostics">EKG & Telemetriya</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Tibbiy Bo'limlar</h4>
+          <ul class="footer-links">
+            <li><a href="#doctors">Kardiologiya & Qon-tomir</a></li>
+            <li><a href="#doctors">Neyroxirurgiya & MRT</a></li>
+            <li><a href="#doctors">Pediatriya & Yangi tug'ilganlar</a></li>
+            <li><a href="#doctors">Gibrid Robotik Xirurgiya</a></li>
+            <li><a href="#telehealth">24/7 Telemeditsina</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">Shoshilinch Aloqa</h4>
+          <div class="emergency-contact-box">
+            <div class="em-phone">+998 (71) 200-03-03</div>
+            <div class="em-sub">Toshkent sh., Yunusobod tumani, Amir Temur shoh ko'chasi 108</div>
+            <div class="em-hours">Markaz: 24 soat uzluksiz ishlaydi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          &copy; 2026 Aura Health OS. Barcha huquqlar himoyalangan. Darslik 8 Veb Shabloni.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Maxfiylik siyosati</a>
+          <a href="#">Foydalanish shartlari</a>
+          <a href="#">Tibbiy ma'lumotlar xavfsizligi</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
