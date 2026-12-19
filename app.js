@@ -1,5 +1,5 @@
 /**
- * AURA HEALTH OS — CLINICAL MEDICAL MANAGEMENT APPLICATION
+ * MALHAM — CLINICAL MEDICAL MANAGEMENT APPLICATION
  * Core Engine & Interactive UI State Controller
  * Version: 8.0.0
  */
@@ -7,50 +7,7 @@
 // ============================================================================
 // I18N MULTILINGUAL DICTIONARY
 // ============================================================================
-const I18N = {
-  uz: {
-    heroTitle: 'Dunyo Darajasidagi <span class="gradient-text">Tibbiyot & Aqlli</span> Klinika Boshqaruvi',
-    heroSubtitle: "Aura Health OS — shifokorlar, klinika ma'murlari va bemorlar uchun bitta yaxlit raqamli ekotizim. Sun'iy intellektli triage, real vaqtli EKG telemetriyasi va HD telemeditsina xizmati.",
-    heroBadge: "JCI & ISO 9001 Xalqaro Standartlariga Mos",
-    statAccuracyLbl: "Diagnostika aniqligi",
-    statSurgeriesLbl: "Muvaffaqiyatli qabullar",
-    statDoctorsLbl: "Yetakchi mutaxassislar",
-    btnFindDoctor: "Shifokor Topish",
-    btnNewPatient: "+ Bemor",
-    btnBooking: "Qabulga Yozilish",
-    erWaitText: "Tez Tibbiy Yordam kutish vaqti:",
-    icuBedsText: "Reanimatsiya (ICU) bo'sh o'rinlar:",
-    ambulanceText: "Navbatchi reanimobillar:"
-  },
-  en: {
-    heroTitle: 'World-Class <span class="gradient-text">Healthcare & Smart</span> Clinical Management',
-    heroSubtitle: "Aura Health OS — a unified digital healthcare ecosystem for clinicians, administrators, and patients. AI symptom triage, real-time ECG vitals telemetry, and HD virtual telehealth.",
-    heroBadge: "Compliant with JCI & ISO 9001 Gold Standards",
-    statAccuracyLbl: "Diagnostic Precision",
-    statSurgeriesLbl: "Successful Procedures",
-    statDoctorsLbl: "Senior Specialists",
-    btnFindDoctor: "Find Specialist",
-    btnNewPatient: "+ Patient",
-    btnBooking: "Book Appointment",
-    erWaitText: "Emergency Room (ER) Wait Time:",
-    icuBedsText: "Available ICU Capacity:",
-    ambulanceText: "Active Dispatch Ambulances:"
-  },
-  ru: {
-    heroTitle: 'Мирового уровня <span class="gradient-text">Медицина & Умное</span> Управление Клиникой',
-    heroSubtitle: "Aura Health OS — единая цифровая медицинская экосистема для врачей, администраторов и пациентов. ИИ-триаж симптомов, телеметрия ЭКГ в реальном времени и HD-телемедицина.",
-    heroBadge: "Сертифицировано по стандартам JCI и ISO 9001",
-    statAccuracyLbl: "Точность диагностики",
-    statSurgeriesLbl: "Успешных приемов",
-    statDoctorsLbl: "Ведущих специалистов",
-    btnFindDoctor: "Найти Врача",
-    btnNewPatient: "+ Пациент",
-    btnBooking: "Записаться на прием",
-    erWaitText: "Время ожидания в Скорой (ER):",
-    icuBedsText: "Свободные места в ОРИТ (ICU):",
-    ambulanceText: "Дежурные реанимобили:"
-  }
-};
+// Sayt faqat oʻzbek tilida.
 
 // ============================================================================
 // INITIAL CLINICAL DATABASE (EHR & DOCTORS)
@@ -66,10 +23,10 @@ const INITIAL_PATIENTS = [
     triage: "critical",
     hr: 114,
     bp: "155/95",
-    doctor: "Dr. David Chen",
+    doctor: "Dr. Dilshod Xasanov",
     status: "Statsionar",
     lastCheck: "10 daq oldin",
-    notes: "O'tkir koronar sindrom gumoni. Koronaroangiografiya tayyorgarligi."
+    notes: "Oʻtkir koronar sindrom gumoni. Koronaroangiografiya tayyorgarligi."
   },
   {
     id: "PT-9482",
@@ -81,10 +38,10 @@ const INITIAL_PATIENTS = [
     triage: "urgent",
     hr: 82,
     bp: "128/82",
-    doctor: "Dr. Elena Rostova",
+    doctor: "Dr. Gulnora Rashidova",
     status: "Statsionar",
     lastCheck: "35 daq oldin",
-    notes: "Migren va intrakranial gipertenziya. MRT tekshiruvi o'tkazilgan."
+    notes: "Migren va intrakranial gipertenziya. MRT tekshiruvi oʻtkazilgan."
   },
   {
     id: "PT-9483",
@@ -99,7 +56,7 @@ const INITIAL_PATIENTS = [
     doctor: "Dr. Aziz Rahimov",
     status: "Statsionar",
     lastCheck: "1 soat oldin",
-    notes: "Tizza bo'g'imi menisk artroskopiyasidan keyingi tiklanish."
+    notes: "Tizza boʻgʻimi menisk artroskopiyasidan keyingi tiklanish."
   },
   {
     id: "PT-9484",
@@ -111,10 +68,10 @@ const INITIAL_PATIENTS = [
     triage: "urgent",
     hr: 96,
     bp: "105/68",
-    doctor: "Dr. Sarah Jenkins",
+    doctor: "Dr. Madina Yoqubova",
     status: "Ambulator",
     lastCheck: "15 daq oldin",
-    notes: "O'tkir bronxit, tana harorati 38.4°C. Ingalatsiya buyurilgan."
+    notes: "Oʻtkir bronxit, tana harorati 38.4°C. Ingalatsiya buyurilgan."
   },
   {
     id: "PT-9485",
@@ -126,7 +83,7 @@ const INITIAL_PATIENTS = [
     triage: "stable",
     hr: 68,
     bp: "118/76",
-    doctor: "Dr. David Chen",
+    doctor: "Dr. Dilshod Xasanov",
     status: "Qabulda",
     lastCheck: "Bugun 11:00",
     notes: "Profilaktik kardio-skrining va veloergometriya tekshiruvi."
@@ -141,20 +98,20 @@ const INITIAL_PATIENTS = [
     triage: "stable",
     hr: 74,
     bp: "122/80",
-    doctor: "Dr. Elena Rostova",
+    doctor: "Dr. Gulnora Rashidova",
     status: "Chiqarilgan",
     lastCheck: "Kecha 17:00",
-    notes: "Bo'yin umurtqasi churrasi bo'yicha reabilitatsiya muvaffaqiyatli yakunlandi."
+    notes: "Boʻyin umurtqasi churrasi boʻyicha reabilitatsiya muvaffaqiyatli yakunlandi."
   }
 ];
 
 const DOCTORS = [
   {
     id: 1,
-    name: "Dr. David Chen, MD, PhD",
+    name: "Dr. Dilshod Xasanov",
     dept: "cardio",
     deptName: "Kardiologiya",
-    title: "Yetakchi Kardiolog-Xirurg",
+    title: "Kardiolog, 18 yil tajriba",
     exp: "18 yil tajriba",
     rating: "4.9",
     reviews: 428,
@@ -164,10 +121,10 @@ const DOCTORS = [
   },
   {
     id: 2,
-    name: "Dr. Elena Rostova, MD",
+    name: "Dr. Gulnora Rashidova",
     dept: "neuro",
     deptName: "Neyroxirurgiya",
-    title: "Katta Neyrojarroh & MRT Eksperti",
+    title: "Nevrolog, MRT xulosalari",
     exp: "15 yil tajriba",
     rating: "4.95",
     reviews: 390,
@@ -177,10 +134,10 @@ const DOCTORS = [
   },
   {
     id: 3,
-    name: "Dr. Sarah Jenkins, MD",
+    name: "Dr. Madina Yoqubova",
     dept: "pediatric",
     deptName: "Pediatriya",
-    title: "Bolalar Salomatligi & Neonatolog",
+    title: "Pediatr",
     exp: "12 yil tajriba",
     rating: "4.88",
     reviews: 512,
@@ -190,10 +147,10 @@ const DOCTORS = [
   },
   {
     id: 4,
-    name: "Dr. Aziz Rahimov, MD",
+    name: "Dr. Aziz Rahimov",
     dept: "ortho",
     deptName: "Ortopediya",
-    title: "Sport Travmatologi & Bo'g'im Jarrohi",
+    title: "Travmatolog, boʻgʻim jarrohi",
     exp: "14 yil tajriba",
     rating: "4.92",
     reviews: 340,
@@ -266,7 +223,7 @@ const App = {
     this.initBmiCalculator();
     this.initTriageEngine();
     this.initEventListeners();
-    console.log("Aura Health OS initialized successfully.");
+    console.log("Malham klinikasi sahifasi yuklandi.");
   },
 
   // --------------------------------------------------------------------------
@@ -287,44 +244,10 @@ const App = {
   toggleTheme() {
     const nextTheme = this.currentTheme === 'light' ? 'dark' : 'light';
     this.setTheme(nextTheme);
-    this.notify(`Rejim almashtirildi: ${nextTheme === 'dark' ? 'Tungi (Surgeon Dark)' : 'Kunduzgi (Clinical Light)'}`);
+    this.notify(`Mavzu: ${nextTheme === 'dark' ? 'tungi' : 'kunduzgi'}`);
   },
 
-  initLang() {
-    const savedLang = localStorage.getItem('aura_lang') || 'uz';
-    this.setLang(savedLang);
-  },
-
-  setLang(lang) {
-    if (!I18N[lang]) return;
-    this.currentLang = lang;
-    localStorage.setItem('aura_lang', lang);
-
-    const data = I18N[lang];
-    const flagMap = { uz: '🇺🇿', en: '🇬🇧', ru: '🇷🇺' };
-    
-    document.getElementById('currentFlag').textContent = flagMap[lang];
-    document.getElementById('currentLangCode').textContent = lang.toUpperCase();
-    
-    // Update translatable hero texts
-    document.getElementById('heroTitle').innerHTML = data.heroTitle;
-    document.getElementById('heroSubtitle').textContent = data.heroSubtitle;
-    document.getElementById('heroBadgeText').textContent = data.heroBadge;
-    document.getElementById('statAccuracyLbl').textContent = data.statAccuracyLbl;
-    document.getElementById('statSurgeriesLbl').textContent = data.statSurgeriesLbl;
-    document.getElementById('statDoctorsLbl').textContent = data.statDoctorsLbl;
-    document.getElementById('btnTextFindDoctor').textContent = data.btnFindDoctor;
-    document.getElementById('btnTextNewPatient').textContent = data.btnNewPatient;
-    document.getElementById('btnTextBooking').textContent = data.btnBooking;
-    document.getElementById('tickerWaitLabel').textContent = data.erWaitText;
-    document.getElementById('tickerIcuLabel').textContent = data.icuBedsText;
-    document.getElementById('tickerAmbulanceLabel').textContent = data.ambulanceText;
-
-    // Highlight active in dropdown
-    document.querySelectorAll('.dropdown-item').forEach(el => {
-      el.classList.toggle('active', el.dataset.lang === lang);
-    });
-  },
+  initLang() {},
 
   // --------------------------------------------------------------------------
   // LIVE CLOCK & TELEMETRY TICKER
@@ -388,9 +311,9 @@ const App = {
 
     tbody.innerHTML = filtered.map(p => {
       const triageBadgeMap = {
-        critical: `<span class="triage-badge triage-red">🔴 Kritik</span>`,
-        urgent: `<span class="triage-badge triage-yellow">🟡 Shoshilinch</span>`,
-        stable: `<span class="triage-badge triage-green">🟢 Barqaror</span>`
+        critical: `<span class="triage-badge triage-red"><i class="fa-solid fa-circle" style="color:#dc2626;font-size:.75em" aria-hidden="true"></i> Ogʻir</span>`,
+        urgent: `<span class="triage-badge triage-yellow"><i class="fa-solid fa-circle" style="color:#d97706;font-size:.75em" aria-hidden="true"></i> Shoshilinch</span>`,
+        stable: `<span class="triage-badge triage-green"><i class="fa-solid fa-circle" style="color:#16a34a;font-size:.75em" aria-hidden="true"></i> Barqaror</span>`
       };
 
       return `
@@ -411,8 +334,8 @@ const App = {
           <td><span class="badge-status-normal">${p.status}</span></td>
           <td>
             <div class="action-btns-cell">
-              <button class="btn-table-action" onclick="App.openPatientDetail('${p.id}')" title="Karta">📋 Karta</button>
-              <button class="btn-table-action" onclick="App.dischargePatient('${p.id}')" title="Chiqarish">🚪 Chiqarish</button>
+              <button class="btn-table-action" onclick="App.openPatientDetail('${p.id}')" title="Karta"><i class="fa-solid fa-clipboard" aria-hidden="true"></i> Karta</button>
+              <button class="btn-table-action" onclick="App.dischargePatient('${p.id}')" title="Chiqarish"><i class="fa-solid fa-door-open" aria-hidden="true"></i> Chiqarish</button>
             </div>
           </td>
         </tr>
@@ -446,8 +369,8 @@ const App = {
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
-        <div><span class="text-muted" style="font-size: 0.75rem;">Bo'lim & Palata:</span><br><strong>${p.dept} (${p.room})</strong></div>
-        <div><span class="text-muted" style="font-size: 0.75rem;">Mas'ul Shifokor:</span><br><strong>${p.doctor}</strong></div>
+        <div><span class="text-muted" style="font-size: 0.75rem;">Boʻlim & Palata:</span><br><strong>${p.dept} (${p.room})</strong></div>
+        <div><span class="text-muted" style="font-size: 0.75rem;">Masʼul Shifokor:</span><br><strong>${p.doctor}</strong></div>
         <div><span class="text-muted" style="font-size: 0.75rem;">Yurak urishi (HR):</span><br><strong style="font-family: var(--font-mono);">${p.hr} BPM</strong></div>
         <div><span class="text-muted" style="font-size: 0.75rem;">Qon bosimi (BP):</span><br><strong style="font-family: var(--font-mono);">${p.bp} mmHg</strong></div>
       </div>
@@ -506,7 +429,7 @@ const App = {
       doctor,
       status: "Statsionar",
       lastCheck: "Hozirgina",
-      notes: "Birlamchi qabul va umumiy tahlillar o'tkazildi."
+      notes: "Birlamchi qabul va umumiy tahlillar oʻtkazildi."
     });
 
     this.renderPatientsTable();
@@ -548,7 +471,7 @@ const App = {
           </div>
 
           <button class="btn btn-primary btn-sm btn-book-doc" onclick="App.openBookingForDoctor(${d.id})">
-            Qabulga Yozilish
+            Qabulga yozilish
           </button>
         </div>
       </div>
@@ -654,14 +577,14 @@ const App = {
     document.getElementById('ticketDoctorName').textContent = doc.name;
     document.getElementById('ticketDept').textContent = doc.deptName;
     document.getElementById('ticketDateTime').textContent = `${date}, soat ${this.bookingData.timeSlot}`;
-    document.getElementById('ticketRoom').textContent = visitFormat === 'clinic' ? doc.room : "HD Video Havolasi (SMS orqali yuboriladi)";
-    document.getElementById('ticketTypeTag').textContent = visitFormat === 'clinic' ? '🏥 Klinika Qabuli' : '💻 Telemeditsina';
+    document.getElementById('ticketRoom').textContent = visitFormat === 'clinic' ? doc.room : "Video havola SMS orqali yuboriladi";
+    document.getElementById('ticketTypeTag').textContent = visitFormat === 'clinic' ? 'Klinikada' : 'Video qabul';
 
     // Show ticket view
     document.getElementById('bookingWizardForm').classList.add('hidden');
     document.getElementById('bookingTicketView').classList.remove('hidden');
 
-    this.notify(`Qabul muvaffaqiyatli band qilindi: ${ticketCode}`);
+    this.notify(`Qabulga yozildingiz: ${ticketCode}`);
   },
 
   // --------------------------------------------------------------------------
@@ -688,7 +611,7 @@ const App = {
         newChip.dataset.symptom = 'custom';
         newChip.dataset.dept = 'general';
         newChip.dataset.urgency = 'moderate';
-        newChip.innerHTML = `<span class="chip-icon">🩺</span> ${text}`;
+        newChip.innerHTML = `<span class="chip-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span> ${text}`;
         newChip.addEventListener('click', () => {
           newChip.classList.toggle('active');
           this.runTriageAnalysis();
@@ -712,9 +635,9 @@ const App = {
 
     if (activeChips.length === 0) {
       badge.className = 'triage-urgency-badge urgency-normal';
-      badge.innerHTML = `<span class="indicator-pulse"></span><span>Birlamchi Tahlil Kutilmoqda</span>`;
+      badge.innerHTML = `<span class="indicator-pulse"></span><span>Belgilar tanlanmagan</span>`;
       title.textContent = "Belgilarni tanlang";
-      rec.textContent = "Yuqoridagi belgilardan bir yoki bir nechtasini tanlang. Bizning klinik AI routing algoritmi darhol mas'ul bo'lim va shifokorni tavsiya qiladi.";
+      rec.textContent = "Yuqoridagi belgilardan bir yoki bir nechtasini tanlang. mos boʻlim va shifokor shu yerda chiqadi.";
       deptEl.textContent = "—";
       timeEl.textContent = "—";
       docEl.textContent = "—";
@@ -727,20 +650,20 @@ const App = {
     const hasUrgent = activeChips.some(c => c.dataset.urgency === 'urgent');
 
     let urgencyClass = 'urgency-routine';
-    let urgencyLabel = '🟢 Rejali Konsultatsiya';
+    let urgencyLabel = 'Rejali qabul';
     let recTime = '3 kun ichida';
 
     if (hasCritical) {
       urgencyClass = 'urgency-critical';
-      urgencyLabel = '🔴 Shoshilinch Reanimatsiya / Kritik Holat';
-      recTime = 'Zudlik bilan (0-15 daqiqa)';
+      urgencyLabel = 'Darhol tez yordam chaqiring — 103';
+      recTime = 'Kutmasdan';
     } else if (hasUrgent) {
       urgencyClass = 'urgency-urgent';
-      urgencyLabel = '🟡 Shoshilinch Triage Nazorati';
+      urgencyLabel = 'Bugunoq shifokorga koʻrining';
       recTime = 'Bugun (2 soat ichida)';
     } else {
       urgencyClass = 'urgency-moderate';
-      urgencyLabel = "🔵 O'rtacha Og'irlikdagi Ko'rik";
+      urgencyLabel = "Yaqin kunlarda koʻrik";
       recTime = '24 soat ichida';
     }
 
@@ -750,18 +673,18 @@ const App = {
     // Department match
     const dominantDept = activeChips[0].dataset.dept;
     const deptNames = {
-      cardio: "Kardiologiya & Yurak Qon-tomir",
-      neuro: "Neyroxirurgiya & Miya Faoliyati",
-      pediatric: "Pediatriya & Bolalar Kasalliklari",
-      ortho: "Ortopediya & Travmatologiya",
-      general: "Umumiy Terapiya"
+      cardio: "Kardiologiya",
+      neuro: "Nevrologiya",
+      pediatric: "Pediatriya",
+      ortho: "Ortopediya va travmatologiya",
+      general: "Umumiy terapiya"
     };
 
-    const targetDeptName = deptNames[dominantDept] || "Ixtisoslashgan Tibbiy Bo'lim";
+    const targetDeptName = deptNames[dominantDept] || "Umumiy terapiya";
     const recommendedDoctor = DOCTORS.find(d => d.dept === dominantDept) || DOCTORS[0];
 
     title.textContent = `Tavsiya: ${targetDeptName} Konsultatsiyasi`;
-    rec.textContent = `Kiritilgan ${activeChips.length} ta klinik belgi tahliliga ko'ra, sizga kechiktirmasdan ${targetDeptName} bo'limida chuqurlashtirilgan EKG / MRT ko'rigi zarur.`;
+    rec.textContent = `Kiritilgan ${activeChips.length} ta belgiga qaraganda, sizga ${targetDeptName} boʻlimida koʻrikdan oʻtish tavsiya etiladi. Bu tashxis emas.`;
     
     deptEl.textContent = targetDeptName;
     timeEl.textContent = recTime;
@@ -800,9 +723,9 @@ const App = {
 
         const statusEl = document.getElementById('ecgStatusText');
         if (statusEl) {
-          if (rate > 100) statusEl.textContent = "Ogohlantirish: Yuqori yurak urishi (Taxikardiya)";
-          else if (rate < 60) statusEl.textContent = "Ko'rsatkich: Barqaror sportchi bradikardiyasi";
-          else statusEl.textContent = "Qurilma ulangan: Sinus ritmi me'yorda";
+          if (rate > 100) statusEl.textContent = "Yurak tez urmoqda (taxikardiya)";
+          else if (rate < 60) statusEl.textContent = "Sekin, lekin barqaror ritm";
+          else statusEl.textContent = "Ritm meʼyorda";
         }
       });
     });
@@ -927,24 +850,24 @@ const App = {
       let pct = 50;
       if (bmi < 18.5) {
         pill.className = "score-status-pill pill-warning";
-        pill.textContent = "Kam vazn (Underweight)";
+        pill.textContent = "Vazn yetishmaydi";
         pct = Math.max(5, (bmi / 18.5) * 20);
-        advice.textContent = "Sizda tana vazni yetishmovchiligi mavjud. Ratsionga oqsillar va foydali uglevodlar kiritish bo'yicha dietolog tavsiyasi zarur.";
+        advice.textContent = "Sizda tana vazni yetishmovchiligi mavjud. Ratsionga oqsillar va foydali uglevodlar kiritish boʻyicha dietolog tavsiyasi zarur.";
       } else if (bmi <= 24.9) {
         pill.className = "score-status-pill pill-success";
-        pill.textContent = "Normal Sog'lom Vazn";
+        pill.textContent = "Meʼyoriy vazn";
         pct = 20 + ((bmi - 18.5) / 6.4) * 35;
-        advice.textContent = "Ajoyib natija! Sizning ko'rsatkichingiz me'yorda. Yurak-qon tomir tizimi xavfi past darajada. Sog'lom turmush tarzini davom ettiring.";
+        advice.textContent = "Koʻrsatkichingiz meʼyorda. Shu tarzda davom eting.";
       } else if (bmi <= 29.9) {
         pill.className = "score-status-pill pill-warning";
-        pill.textContent = "Ortiqcha vazn (Overweight)";
+        pill.textContent = "Ortiqcha vazn";
         pct = 55 + ((bmi - 25) / 4.9) * 25;
         advice.textContent = "Yengil ortiqcha vazn aniqlandi. Jismoniy faollikni oshirish va qon bosimi hamda xolesterinni nazorat qilish tavsiya etiladi.";
       } else {
         pill.className = "score-status-pill pill-danger";
-        pill.textContent = "Semizlik (Obesity)";
+        pill.textContent = "Semizlik";
         pct = Math.min(96, 80 + ((bmi - 30) / 15) * 16);
-        advice.textContent = "I darajali semizlik holati. Qandli diabet va gipertoniya xavfini kamaytirish uchun kardiolog va endokrinolog ko'rigi zarur.";
+        advice.textContent = "I darajali semizlik holati. Qandli diabet va gipertoniya xavfini kamaytirish uchun kardiolog va endokrinolog koʻrigi zarur.";
       }
 
       needle.style.left = `${pct}%`;
@@ -962,7 +885,7 @@ const App = {
     document.getElementById('telehealthModal').classList.add('show');
     this.callSeconds = 165;
     this.startCallTimer();
-    this.notify("HD Telemeditsina sessiyasiga ulandi.");
+    this.notify("Video qabulga ulandingiz.");
   },
 
   closeTelehealthModal() {
@@ -984,27 +907,27 @@ const App = {
   toggleCallMic() {
     this.isMicMuted = !this.isMicMuted;
     const btn = document.getElementById('btnToggleMic');
-    btn.textContent = this.isMicMuted ? '🔇' : '🎤';
+    btn.textContent = this.isMicMuted ? '' : '';
     btn.style.backgroundColor = this.isMicMuted ? '#ef4444' : '';
-    this.notify(this.isMicMuted ? "Mikrofon o'chirildi" : "Mikrofon yoqildi");
+    this.notify(this.isMicMuted ? "Mikrofon oʻchirildi" : "Mikrofon yoqildi");
   },
 
   toggleCallCam() {
     this.isCamOff = !this.isCamOff;
     const btn = document.getElementById('btnToggleCam');
-    btn.textContent = this.isCamOff ? '🚫' : '📹';
+    btn.textContent = this.isCamOff ? '' : '';
     btn.style.backgroundColor = this.isCamOff ? '#ef4444' : '';
-    this.notify(this.isCamOff ? "Kamera o'chirildi" : "Kamera yoqildi");
+    this.notify(this.isCamOff ? "Kamera oʻchirildi" : "Kamera yoqildi");
   },
 
   downloadRxPdf() {
-    this.notify("Elektron retsept (E-Rx PDF) yuklab olindi.");
+    this.notify("Retsept yuklab olindi.");
   },
 
   // --------------------------------------------------------------------------
   // TOAST NOTIFICATIONS
   // --------------------------------------------------------------------------
-  notify(msg, icon = '🩺', duration = 3500) {
+  notify(msg, icon = '', duration = 3500) {
     const container = document.getElementById('toastContainer');
     if (!container) return;
 
@@ -1029,21 +952,6 @@ const App = {
     document.getElementById('themeToggle')?.addEventListener('click', () => this.toggleTheme());
 
     // Language dropdown
-    const langBtn = document.getElementById('langBtn');
-    const langMenu = document.getElementById('langMenu');
-    langBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      langMenu.classList.toggle('show');
-    });
-    document.addEventListener('click', () => langMenu?.classList.remove('show'));
-
-    document.querySelectorAll('.dropdown-item').forEach(item => {
-      item.addEventListener('click', () => {
-        this.setLang(item.dataset.lang);
-        langMenu.classList.remove('show');
-      });
-    });
-
     // Mobile nav toggle
     document.getElementById('mobileToggle')?.addEventListener('click', () => {
       document.getElementById('navLinks')?.classList.toggle('mobile-open');

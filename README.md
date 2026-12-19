@@ -1,66 +1,38 @@
-# AURA HEALTH OS — Dunyo Darajasidagi Tibbiy Boshqaruv & Shifoxona Portali (Darslik 8)
+# Malham klinikasi
 
-Aura Health OS — Mayo Clinic, Cleveland Clinic va Epic Systems kabi dunyoning eng nufuzli tibbiyot majmualari andozalari asosida yaratilgan zamonaviy tibbiy boshqaruv platformasi (Medical Management Web Template).
+Yunusobod tumanidagi koʻp tarmoqli klinika uchun sayt va ichki panel.
 
-![Aura Health OS Preview](./assets/images/hero-doctor.jpg)
+Sayt: https://aura-health-medical-os.vercel.app
 
-## Asosiy Imkoniyatlar & Texnologiyalar
+## Nimalar bor
 
-### 1. Vizual Estetika & Dizayn Tizimi (Design Aesthetics)
-- **Clinical Glassmorphism**: `backdrop-filter: blur(18px)`, neon yoritilgan holat ko'rsatkichlari, nafis soyalar va yumshoq burchaklar.
-- **Mukammal Rang Palitrasi**: Clinical Cyan (`#0ea5e9`), Hospital Teal (`#0d9488`), Surgeon Navy (`#070b13`) va yuqori kontrastli WCAG AAA standartidagi matnlar.
-- **Mavzular (Theme Switcher)**: Kunduzgi klinik rejim (Clinical Daylight) va Tungi xirurgik rejim (Surgeon Dark) localStorage orqali saqlanadi.
-- **Ko'p tilli qo'llab-quvvatlash (i18n)**: O'zbekcha (UZ), English (EN) va Русский (RU) tillariga tezkor almashish.
+- Boʻlim, qabul turi va sana boʻyicha shifokorga yozilish
+- Klinika holati: statsionar, operatsiya xonalari, reanimatsiya
+- Bemorlar roʻyxati: qidiruv, holat boʻyicha saralash, bemor kartasi
+- Yangi bemor qoʻshish formasi
+- Video qabul oynasi
+- Kunduzgi va tungi rang
 
-### 2. Jonli Telemetriya & Shifoxona Nazorat Markazi (Hospital Operations KPI)
-- **24/7 Shoshilinch Ticker**: ER kutish vaqti, ICU (reanimatsiya) bo'sh o'rinlari, navbatchi reanimobillar va 24/7 tezkor aloqa liniyasi.
-- **Resurslar monitoringi**: Statsionar o'rinlar bandligi, faol operatsion bloklar (OR), kunlik qabullar statistikasi va dinamik progress-barlar.
+## Ishga tushirish
 
-### 3. Bemorlar Elektron Kartasi (Patient EHR Management)
-- **Dinamik jadval**: Bemor ID, to'liq ism, bo'lim, triage darajasi (Kritik 🔴, Shoshilinch 🟡, Barqaror 🟢), vital ko'rsatkichlar (BPM / BP), mas'ul shifokor.
-- **Qidiruv & Filtr**: Ism, ID yoki tashxis bo'yicha lahzalik qidirish va status bo'yicha filtrlash.
-- **Yangi Bemor Qo'shish**: Shakl tekshiruvi (validation) va real vaqt rejimida bazaga kiritish.
-- **Elektron Tibbiy Karta (Modal)**: Bemorning to'liq klinik tashxislari, tahlil natijalari va chop etish (print) imkoniyati.
+Oddiy HTML, CSS va JavaScript — yigʻish (build) shart emas. `index.html` faylini brauzerda oching yoki istalgan statik serverda ishga tushiring:
 
-### 4. Aqlli AI Simptom Triage & Algoritmik Yo'naltirish
-- Belgilarni interaktiv tanlash (ko'krak og'rig'i, nafas qisishi, nevrologik simptomlar va h.k.).
-- Zudlik darajasini hisoblash (Kritik, Shoshilinch, Rejali) va tegishli bo'lim va shifokorga 1-klikda yo'naltirish.
-
-### 5. Mutaxassis Shifokorlar Katalogi & Qabulga Yozilish (Booking Wizard)
-- Kardiologiya, Neyroxirurgiya, Pediatriya va Ortopediya mutaxassislari.
-- 3 bosqichli qabulga yozilish tizimi (Format: Klinika yoki Telemeditsina, Sana va Vaqt tanlash, Bemor ma'lumotlari).
-- **QR Pass Chiptasi**: Tasdiqlangandan so'ng rasmiy tibbiy chipta generatsiya qilinadi (chop etish imkoniyati bilan).
-
-### 6. Diagnostik EKG & WHO BMI Laboratoriyasi
-- **Jonli Canvas EKG Monitor**: Sinus ritmi (72 BPM), Taxikardiya (115 BPM) va Bradikardiya (52 BPM) rejimlarida real vaqtli yurak impulsi simulyatsiyasi.
-- **Web Audio API Puls Tovushi**: Haqiqiy kardio-monitor tovushini yoqish/o'chirish imkoniyati.
-- **JSST (WHO) BMI Kalkulyatori**: Bo'y va vazn slayderlari orqali tana massasi indeksini hisoblash va rangli barometrda ko'rsatish.
-
-### 7. HD Telemeditsina (Virtual Konsultatsiya)
-- Shifrlangan video aloqa simulyatori, shifokor bilan jonli muloqot va avtomatik elektron retsept (E-Rx) yuklab olish.
-
----
-
-## Mahalliy Serverda Ishga Tushirish (Local Run)
-
-Loyiha ichki Node.js serveri bilan ta'minlangan:
-
-```bash
-# Loyiha papkasiga o'ting
-cd "d:\DARS 3\darslik 8"
-
-# Serverni ishga tushiring
-npm start
-# yoki: node serve.js
+```
+npx serve .
 ```
 
-Brauzerda oching: **`http://localhost:7008`**
+Ikonkalar: Font Awesome 6.5.2.
 
----
+## Suratlar
 
-## Vercel Platformasiga Joylashtirish (Vercel Deploy)
+Wikimedia Commonsʼdan, erkin litsenziyada:
 
-```bash
-cd "d:\DARS 3\darslik 8"
-npx vercel --prod
-```
+- [bidgee](https://commons.wikimedia.org/wiki/File:Paediatrics_and_Adolescent_Unit_in_the_Wagga_Wagga_Rural_Referral_Hospital_(9).jpg) — CC BY-SA 3.0 au
+- [ernstl](https://commons.wikimedia.org/wiki/File:Stethoscope_1.jpg) — CC BY-SA 2.0
+- [Jan Ainali](https://commons.wikimedia.org/wiki/File:MRI-Philips.JPG) — CC BY 3.0
+- [Pittigrilli](https://commons.wikimedia.org/wiki/File:Sony_Vaio_Laptop_showing_video_with_man_lying_in_bed_watching_TV.jpeg) — CC BY-SA 4.0
+- [Pfree2014](https://commons.wikimedia.org/wiki/File:Cardiac_surgery_operating_room.jpg) — CC BY-SA 4.0
+
+## Eslatma
+
+Bu UI namunasi. Tashkilot nomi, odamlar, manzil, narxlar va fikrlar oʻylab topilgan, haqiqiy biznesga aloqasi yoʻq.

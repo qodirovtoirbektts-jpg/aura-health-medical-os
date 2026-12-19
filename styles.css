@@ -3118,3 +3118,17 @@ input:checked + .slider:before {
     text-align: center;
   }
 }
+
+.fa-solid,.fa-brands{line-height:1}
+
+.fa-solid,.fa-brands{line-height:1}
+
+.btn svg{width:1.1em;height:1.1em;flex:none}
+@media (max-width: 580px){
+  .header-actions{gap:.4rem}
+  .header-actions #btnOpenNewPatient{display:none}
+  .header-actions .glow-btn span{display:none}
+  .brand-tagline{display:none}
+}
+html, body { overflow-x: hidden; }
+.table-responsive-wrapper { overflow-x: auto; max-width: 100%; }
